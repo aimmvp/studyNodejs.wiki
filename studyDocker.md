@@ -1,4 +1,4 @@
-##. Docker run command
+## Docker run command
 ```
 docker run [OPTIONS] IMAGE[LTAG|@DIGEST][COMMAND][ARG...]
 ```
@@ -18,7 +18,7 @@ $ docker run ubuntu:16.04
 $ docker run --rm -it ubuntu:16.04 /bin/sh
 ```
 
-##. Web Application v2
+## Web Application v2
  - 호스트 포트를 4568로 바꾸고 2번 태그 이미지를 사용 
  - -e 옵션으로 환경변수 설정 
  - PARAM_NAME : 본인의 이름이나 별명 입력
@@ -30,7 +30,7 @@ docker run -d \
    -e PARAM_NAME=haha \
    subicura/docker-workshop-app:2
 ```
-##. Web Aplication v3 
+## Web Aplication v3 
  - PARAM_MESSAGE 추가 
  - image TAG 확인하기 
  - 언어나 환경 상관없이 port, PARAMETER 변수등만 알면 
@@ -43,13 +43,13 @@ docker run -d \
    -e PARAM_MESSAGE=SalaryDay
    subicura/docker-workshop-app:3
  ```
-##. Redis
+## Redis
  - Redis : 메모리기반의 다양한 기능을 가진 스토리지 
  ```
  docker run --name=redis -d -p 1234:6179 redis
  ```
 
-##. MySQL
+## MySQL
  - https://hub.docker.com 에서 mysql 검색하여 옵션 확인 가능 
  - MYSQL_ALLOW_EMPTY_PASSWORD : Set to yes to allow the container to be started with a blank password for the root user
  - MySQL 실행하기 
@@ -70,18 +70,18 @@ docker run -d \
  mysql > flush privileges;
  mysql > quit
  ```
-##. exec
+## exec
  - ```run``` 명령어와 달리 실행중인 도커 컨테이너에 접속할 때 사용 
  - ssh server등을 설치해도 되지만 보안등의 이유로 차단되는 경우도 많음 
 
-##. ps
+## ps
  - Container 목록 확인하기
  - 중지된 컨테이너도 확인하려면 -a 옵션을 붙인다.
  ```
  docker ps
  docker ps -a
  ```
-##. stop
+## stop
  - 실행중인 container 중지하기
  - 띄어쓰기를 통해 여러개를 동시에 중지할 수 있음. 
  - ```docker ps``` 로 확인한 CONTAINER ID 의 앞에 3~4 글자나 NAME 을 이용하여 중지 가능 
