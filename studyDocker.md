@@ -1,4 +1,6 @@
-## Docker run command
+# Docker Container 실행하기
+
+##. Docker run command
 ```
 docker run [OPTIONS] IMAGE[LTAG|@DIGEST][COMMAND][ARG...]
 ```
@@ -141,3 +143,122 @@ docker run -d \
  ```
  docker network connect app-network mysql
  ```
+
+ ## run with network
+  - DB IP 대신 container name 을 이용하여 network 내의 컨테이너에 바로 접근 가능
+  - 하나의 컨테이너는 여러개의 network에 속할 수 있으며 ```Docker Swarm``` 같은 클러스터에서  편리하게 사용 가능 
+  ```
+  docker run -d -p 8000:80 --network=app-network \
+         -e WORDPRESS_DB_HOST=mysql \
+         -e WORDPRESS_DB_NAME=wp \
+         -e WORDPRESS_DB_USER=wp \
+         -e WORDPRESS_DB_PASSWORD=wp \
+         wordpress
+  ``` 
+## volume mount(-v)
+ - host의 특정 directory 를 컨테이너의 directory 와 연결 
+ - container 중지 시 모든 데이터가 삭제 되기 때문에 저장이 필요한 데이터는 반드시 host 와 연결
+ ``` docker -v ``` 옵션 사용 
+## docker-compose.yml
+ - 기존 컨테이너 삭제 
+ ```
+ docker ps
+ docker stop [CONTAINER]
+ docker rm [CONTAINER]
+ ```
+ - yml 파일 작성 
+ - 환경변수 및 필요 설정을 변수로 입력 
+```
+version: '2'
+services:
+  db:
+    image: mysql:5.7
+    volumes:
+      - ./mysql:/var/lib/mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: wordpress
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+  wordpress:
+    image: wordpress:latest
+    volumes:
+      - ./wp:/var/www/html
+    ports:
+      - "8000:80"
+    restart: always
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_PASSWORD: wordpress
+```
+  - docker-compose 실행 
+  ```
+  $ docker-compose up
+  ```
+  - docker-compose 파일명이 다를 경우 ```-f``` 옵션 사용 
+  ```
+  $ docker-compose -f test.yml up
+  ```
+
+# 이미지 만들고 배포하기
+ - base image 로 Ubuntu 를 사용하고 Git 을 설치한 이미지 만들기 
+ ## Git 설치하기
+ ```
+ $ docker run -it ubuntu:latest /bin/bash
+ # apt-get update
+ # apt-get install git
+ # git version
+ ```
+ ### 이미지 만들기 
+ ```
+ $ docker ps
+ $ docker commit [CONTAINER] [IMAGE NAME:TAG]
+ $ docker commit 92a ubuntu:git
+ $ docker images | grep git
+ ```
+ ### 새로 만든 이미지로 들어가기
+ ```
+ $ docker run -it ubuntu:git bash
+ # git version
+ ```
+ ### Dockerfile 로 이미지 만들기 
+ - Dockerfile 만들기 
+ - 앞에서 했던 작업들을 파일로 만듬
+ ```
+ FROM ubuntu:latest
+
+ RUN apt-get update
+ RUN apt-get install -y git
+ ```
+ - dockerfile Build 
+   * ```-t``` : 이미지 이름 
+   * ```.``` : 현재 위치의 Dockerfile 을 이용해서 이미지 만들기 
+    ```
+    $ docker build -t ubuntu:git02 .
+    ```
+ - Test
+  ```
+  $ docker run -it ubuntu:git02 bash
+  ```
+ - 주요 명령어 
+  * FROM : 베이스 이미지 지정 ``` FROM ubuntu:16.04```
+  * ADD :파일 추가 ```ADD <현재 디렉토리 아래 추가할 파일><image 안에 파일이 추가될 경로>``` ex) ```ADD data.txt /tmp/data.txt```
+  * RUN : 명령어 실행 ```RUN <명령어>```  ex) ```RUN apt-get install -y git```
+  * WORKDIR : 작업 디렉터리 변경 ex) ```WORKDIR /tmp```
+  * ENV : 환경변수 기본값 지정 ex) ```ENV AWESOME_VAR FOOBAR```
+  * EXPOSE : 컨테이너로 실행 시 노출시킬 포트(-p 옵션도 사용해야 함) ```EXPOSE <포트>``` 
+  *  CMD : 이미지의 기본 실행 명령어 지정 ```CMD <명령어>```
+
+# 도커 이미지 자동배포
+## Jenkins 실행하기
+### Jenkins 실행
+ - 기본 Jenkins 프로젝트에 docker 와 docker-compose 가 설치된 도커 이미지 사용 
+```
+docker run -u root --rm -p 8080:8080 --name jenkins \
+           -v $(데이터 디렉토리):/var/jenkins_home \
+           -v /var/run/docker.sock:/var/run/docker.sock \
+           subicura/jenkins:2
+```
+ - 데이터 디렉토리 : /Users/${USER}/jenkins
+ - http://localhost:8080 접속해서 확인
