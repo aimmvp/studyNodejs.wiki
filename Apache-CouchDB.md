@@ -1,6 +1,7 @@
 https://blog.naver.com/gkenq/10184892501
 https://ko.wikipedia.org/wiki/%EC%B9%B4%EC%9A%B0%EC%B9%98DB
 http://couchdb.apache.org
+http://docs.couchdb.org/en/2.0.0/config/
 
 * 관계형DB 와의 차이점
   - Document 지향 NoSQL DB 구조를 갖추고 있으며, 데이터를 JSON 형식으로 한 문서안에 저장
@@ -10,3 +11,17 @@ http://couchdb.apache.org
   - CouchDB : 모든 정보를 문서형태로 저장 // MongoDB : 문서저장소를 관리하는 계층을 줌
   - CouchDB : 쿼리를 View에 대해서만 가능하며, Map-Reduce 함수를 기반으로 작동하며 태생적으로 느림
     // MongoDB : Query 를 사용하여 문서를 빠르게 검색 가능
+* CouchDB Docker image 를 Daemon으로 실행
+  ```
+  docker run -itd \
+  --name $name \
+  --network="$docker_network" \
+  -p $port:5984 \
+  -e COUCHDB_USER=admin \
+  -e COUCHDB_PASSWORD=admin!@34 \
+  -v `pwd`/../provision/production/couchdb/$name/data:/opt/couchdb/data \
+  -v `pwd`/../provision/production/couchdb/$name/var/log:/opt/couchdb/var/log \
+  hyperledger/fabric-couchdb:$TAG
+  ```
+* CouchDB Manage Page URL
+  - http://[IP]:[PORT]/_utils
