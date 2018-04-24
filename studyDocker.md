@@ -4,6 +4,7 @@
 ```
 docker run [OPTIONS] IMAGE[LTAG|@DIGEST][COMMAND][ARG...]
 ```
+ - https://docs.docker.com/engine/reference/commandline/run/#options
  ### Options
    * -d : detached mode 흔히 말하는 백그라운드 모드 
    * -p : 호스트와 컨테이너의 포트연결(포워딩) 
@@ -11,6 +12,8 @@ docker run [OPTIONS] IMAGE[LTAG|@DIGEST][COMMAND][ARG...]
    * -e : 컨테이너 내에서 사용할 환경변수 설정(environment)
    * --name : 컨테이너 이름 설정 
    * --rm : 프로세스 종료시 컨테이너 자동 제거 
+   * -i : Keep STDIN open even if not attached(interactive)
+   * -t : Allocate a pseudo-TTY(tty)
    * -it : -i와 -t를 동시에 사용한 것으로 터미널 입력을 위한 옵션 
    * --network : 네트워크 연결 
 
