@@ -40,8 +40,12 @@ http://docs.couchdb.org/en/2.0.0/config/
   -e CORE_LEDGER_STATE_HISTORYDATABASE=true \
   ```
 
-* chaincode 에서 state 저장하기
+* chaincode 에서 state 저장 / 조회하기
+  - 저장하기 ( https://fabric-shim.github.io/ChaincodeStub.html#putState__anchor )
   ```
   stub.putState(id, values)
   ```
-  - https://fabric-shim.github.io/ChaincodeStub.html#putState__anchor
+  - 조회하기 ( https://fabric-shim.github.io/ChaincodeStub.html#getState__anchor )
+  ```
+  stub.getState(id)
+  ```
