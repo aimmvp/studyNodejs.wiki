@@ -1,6 +1,6 @@
 # Docker Container 실행하기
 
-##. Docker run command
+## Docker run command
 ```
 docker run [OPTIONS] IMAGE[LTAG|@DIGEST][COMMAND][ARG...]
 ```
