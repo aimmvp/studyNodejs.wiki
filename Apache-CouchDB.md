@@ -25,3 +25,23 @@ http://docs.couchdb.org/en/2.0.0/config/
   ```
 * CouchDB Manage Page URL
   - http://[IP]:[PORT]/_utils
+
+* CouchDB 관련 설정
+  - peers/run-peer.sh
+  ```
+  docker run -itd \
+  --name ${name} \
+  --network="${docker_network}" \
+      ...
+  -e CORE_LEDGER_STATE_STATEDATABASE=CouchDB \
+  -e CORE_LEDGER_STATE_COUCHDBCONFIG_COUCHDBADDRESS=${couchdb}:5984 \
+  -e CORE_LEDGER_STATE_COUCHDBCONFIG_USERNAME=admin \
+  -e CORE_LEDGER_STATE_COUCHDBCONFIG_PASSWORD=admin!@34 \
+  -e CORE_LEDGER_STATE_HISTORYDATABASE=true \
+  ```
+
+* chaincode 에서 state 저장하기
+  ```
+  stub.putState(id, values)
+  ```
+  - https://fabric-shim.github.io/ChaincodeStub.html#putState__anchor
