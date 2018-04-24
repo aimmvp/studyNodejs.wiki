@@ -1,0 +1,12 @@
+https://blog.naver.com/gkenq/10184892501
+https://ko.wikipedia.org/wiki/%EC%B9%B4%EC%9A%B0%EC%B9%98DB
+http://couchdb.apache.org
+
+* 관계형DB 와의 차이점
+  - Document 지향 NoSQL DB 구조를 갖추고 있으며, 데이터를 JSON 형식으로 한 문서안에 저장
+  - Javascript를 쿼리 언어로 사용(MapReduce 사용) 하며, API를 위해 HTTP 사용
+* 카우치DB와 MongoDB 와의 차이점
+  - CouchDB : HTTP/REST 프로토콜을 사용함으로 별도의 드라이버 불필요  // MongoDB : 별도의 드라이버(Driver) 필요
+  - CouchDB : 모든 정보를 문서형태로 저장 // MongoDB : 문서저장소를 관리하는 계층을 줌
+  - CouchDB : 쿼리를 View에 대해서만 가능하며, Map-Reduce 함수를 기반으로 작동하며 태생적으로 느림
+    // MongoDB : Query 를 사용하여 문서를 빠르게 검색 가능
